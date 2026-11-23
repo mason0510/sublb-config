@@ -39,11 +39,9 @@
     "gemini-3.1-pro",
     "gemini-3.1-pro-thinking",
     "gemini-3.1-flash-image",
-    "grok-4.3",
     "grok-4.3-mini",
     "grok-4.5",
     "grok-4.6",
-    "grok-4.20-beta",
     "grok-4.2-fast",
     "grok-4.1",
     "gpt-image-2",
@@ -64,5 +62,9 @@
     "kimi-k2.7-code",
     "kimi-k3",
     "kimi-k3.1-pro"
+  ],
+  "archived": [
+    "grok-4.3",
+    "grok-4.20-beta"
   ]
 }
