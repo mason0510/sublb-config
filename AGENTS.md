@@ -2,10 +2,20 @@
 
 适用：修改 `pricing/model_prices_and_context_window.json` 并准备提交或发布时。
 
-1. 同步重算哈希：
+1. 用 Rust 工具插入或重算价卡。新增一张卡用 `upsert`，它同时改写 JSON 与 `.sha256`。只重算哈希用 `hash`。禁止再用 `shasum` 管道覆盖 `.sha256`。
 
    ```bash
-   shasum -a 256 pricing/model_prices_and_context_window.json | awk '{print $1}' > pricing/model_prices_and_context_window.sha256
+   CARGO_TARGET_DIR=/tmp/sublb-config-pricing-card-target \
+     cargo run --quiet --manifest-path scripts/pricing-card/Cargo.toml -- \
+     upsert \
+     --json pricing/model_prices_and_context_window.json \
+     --sha pricing/model_prices_and_context_window.sha256 \
+     --model <模型名> \
+     --before <锚点模型> \
+     --card <卡片.json> \
+     --expect input_cost_per_token=<JSON数字> \
+     --expect output_cost_per_token=<JSON数字> \
+     --expect cache_read_input_token_cost=<JSON数字>
    ```
 
 2. 本地提交前，至少确认 JSON 可解析、目标模型价格字段正确，并运行：

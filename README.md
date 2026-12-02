@@ -62,10 +62,22 @@ pricing/model_prices_and_context_window.json
 按模型名补充或更新条目。  
 如果业务里同时存在别名，例如 `glm-5.2` / `a/glm-5.2`，就两边一起维护，不要只改一边。
 
-### 2. 重新生成 sha256
+### 2. 用 Rust 工具写入价卡和 sha256
+
+新增模型用 `upsert`，一次写入价卡和哈希。只重算哈希时把子命令换成 `hash`，并去掉 `--model`、`--before`、`--card`、`--expect`。禁止再用 `shasum` 管道覆盖 `.sha256`。
 
 ```bash
-shasum -a 256 pricing/model_prices_and_context_window.json | awk '{print $1}' > pricing/model_prices_and_context_window.sha256
+CARGO_TARGET_DIR=/tmp/sublb-config-pricing-card-target \
+  cargo run --quiet --manifest-path scripts/pricing-card/Cargo.toml -- \
+  upsert \
+  --json pricing/model_prices_and_context_window.json \
+  --sha pricing/model_prices_and_context_window.sha256 \
+  --model <模型名> \
+  --before <锚点模型> \
+  --card <卡片.json> \
+  --expect input_cost_per_token=<JSON数字> \
+  --expect output_cost_per_token=<JSON数字> \
+  --expect cache_read_input_token_cost=<JSON数字>
 ```
 
 ### 3. 提交并 push

@@ -178,6 +178,32 @@ print('[pricing raw verify] model_ok=claude-haiku-5-5 ' + ' '.join(
     f'{key}={haiku55.get(key)}' for key in haiku55_fields
 ))
 
+hydrogen = data.get('gemini-4-hydrogen') or {}
+hydrogen_fields = {
+    'input_cost_per_token': 1.5e-06,
+    'output_cost_per_token': 7.5e-06,
+    'cache_read_input_token_cost': 7.5e-08,
+    'input_cost_per_audio_token': 1.5e-06,
+    'output_cost_per_reasoning_token': 7.5e-06,
+    'max_output_tokens': 1048576,
+    'max_tokens': 1048576,
+}
+for key, expected in hydrogen_fields.items():
+    actual = hydrogen.get(key)
+    if actual != expected:
+        raise SystemExit(
+            f'[pricing raw verify][错误] price_mismatch model=gemini-4-hydrogen key={key} '
+            f'actual={actual} expected={expected}'
+        )
+if 'cache_creation_input_token_cost' in hydrogen:
+    raise SystemExit(
+        '[pricing raw verify][错误] price_mismatch model=gemini-4-hydrogen '
+        'key=cache_creation_input_token_cost actual=present expected=absent'
+    )
+print('[pricing raw verify] model_ok=gemini-4-hydrogen ' + ' '.join(
+    f'{key}={hydrogen.get(key)}' for key in hydrogen_fields
+) + ' cache_creation_input_token_cost=absent')
+
 grok_models = {
     'grok-4.3': {
         'input_cost_per_token': 1.25e-06,
