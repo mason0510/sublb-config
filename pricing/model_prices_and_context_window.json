@@ -6984,6 +6984,41 @@
     "supports_tool_choice": true,
     "supports_vision": true
   },
+  "MiniMax-M4": {
+    "cache_read_input_token_cost": 3e-7,
+    "input_cost_per_token": 5e-6,
+    "litellm_provider": "minimax",
+    "max_input_tokens": 1000000,
+    "mode": "chat",
+    "output_cost_per_token": 2e-5,
+    "source": "https://platform.minimax.cn/docs/pricing/overview 2026-12-10 人民币价按 1:1 记为平台美元。MiniMax-M4 输入 5 元/百万、输出 20 元/百万、缓存读取 0.30 元/百万。无缓存写入价，不写 cache_creation。不分长上下文档。",
+    "supports_prompt_caching": true
+  },
+  "MiniMax-M3.1-Flash": {
+    "cache_read_input_token_cost": 1e-7,
+    "input_cost_per_token": 1e-6,
+    "litellm_provider": "minimax",
+    "max_input_tokens": 1000000,
+    "mode": "chat",
+    "output_cost_per_token": 4e-6,
+    "source": "https://platform.minimax.cn/docs/pricing/overview 2026-12-10 人民币价按 1:1 记为平台美元。MiniMax-M3.1-Flash 输入 1 元/百万、输出 4 元/百万、缓存读取 0.10 元/百万。无缓存写入价，不写 cache_creation。不分长上下文档。",
+    "supports_prompt_caching": true
+  },
+  "MiniMax-M3": {
+    "cache_read_input_token_cost": 4.2e-7,
+    "input_cost_per_token": 2.1e-6,
+    "litellm_provider": "minimax",
+    "long_context_cache_read_cost_multiplier": 2.0,
+    "long_context_input_cost_multiplier": 2.0,
+    "long_context_input_token_threshold": 512001,
+    "long_context_output_cost_multiplier": 2.0,
+    "max_input_tokens": 1000000,
+    "mode": "chat",
+    "output_cost_per_token": 8.4e-6,
+    "session_long_context_price_mode": "multiplier",
+    "source": "https://platform.minimax.cn/docs/pricing/overview 2026-12-10 人民币价按 1:1 记为平台美元。MiniMax-M3 标准档永久五折后：输入不超过 512000 token 时输入 2.10、输出 8.40、缓存读取 0.42 元/百万；超过后这三项各乘 2。优先档不用。无缓存写入价。门槛写成 512001，因为计费在 token 数达到门槛时加价，512000 仍走基础价。",
+    "supports_prompt_caching": true
+  },
   "glm-5.2": {
     "cache_creation_input_token_cost": 2e-06,
     "cache_read_input_token_cost": 0,

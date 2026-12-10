@@ -204,6 +204,49 @@ print('[pricing raw verify] model_ok=gemini-4-hydrogen ' + ' '.join(
     f'{key}={hydrogen.get(key)}' for key in hydrogen_fields
 ) + ' cache_creation_input_token_cost=absent')
 
+minimax_models = {
+    'MiniMax-M4': {
+        'input_cost_per_token': 5e-06,
+        'output_cost_per_token': 2e-05,
+        'cache_read_input_token_cost': 3e-07,
+        'max_input_tokens': 1000000,
+    },
+    'MiniMax-M3.1-Flash': {
+        'input_cost_per_token': 1e-06,
+        'output_cost_per_token': 4e-06,
+        'cache_read_input_token_cost': 1e-07,
+        'max_input_tokens': 1000000,
+    },
+    'MiniMax-M3': {
+        'input_cost_per_token': 2.1e-06,
+        'output_cost_per_token': 8.4e-06,
+        'cache_read_input_token_cost': 4.2e-07,
+        'max_input_tokens': 1000000,
+        'long_context_input_token_threshold': 512001,
+        'long_context_input_cost_multiplier': 2.0,
+        'long_context_output_cost_multiplier': 2.0,
+        'long_context_cache_read_cost_multiplier': 2.0,
+        'session_long_context_price_mode': 'multiplier',
+    },
+}
+for model, fields in minimax_models.items():
+    card = data.get(model) or {}
+    for key, expected in fields.items():
+        actual = card.get(key)
+        if actual != expected:
+            raise SystemExit(
+                f'[pricing raw verify][错误] price_mismatch model={model} key={key} '
+                f'actual={actual} expected={expected}'
+            )
+    if 'cache_creation_input_token_cost' in card:
+        raise SystemExit(
+            f'[pricing raw verify][错误] price_mismatch model={model} '
+            'key=cache_creation_input_token_cost actual=present expected=absent'
+        )
+    print('[pricing raw verify] model_ok=' + model + ' ' + ' '.join(
+        f'{key}={card.get(key)}' for key in fields
+    ) + ' cache_creation_input_token_cost=absent')
+
 grok_models = {
     'grok-4.3': {
         'input_cost_per_token': 1.25e-06,
