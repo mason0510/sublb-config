@@ -4,7 +4,7 @@ set -euo pipefail
 
 OWNER="${OWNER:-mason0510}"
 REPO="${REPO:-sublb-config}"
-REF="${1:-${REF:-$(git rev-parse HEAD 2>/dev/null || echo master)}}"
+REF="${1:-${REF:-$(git rev-parse HEAD 2>/dev/null || echo main)}}"
 RAW_BASE="https://raw.githubusercontent.com/${OWNER}/${REPO}/${REF}/pricing"
 JSON_URL="${RAW_BASE}/model_prices_and_context_window.json"
 SHA_URL="${RAW_BASE}/model_prices_and_context_window.sha256"

@@ -35,7 +35,7 @@
    - raw JSON 与 `.sha256` 一致；
    - 目标模型条目存在，且输入、缓存输入、输出价格及所有上下文分档字段与预期一致；
    - raw 文件下载成功，目录 raw URL 不是 200；
-   - `origin/master` 已指向该固定 commit，工作区干净。
+   - `origin/main` 已指向该固定 commit，工作区干净。
    - 使用 `scripts/activate-pricing-pin.sh` 完成生产实例的集群激活，节点以脚本 `CLUSTER_NODES` 为准，当前含 `prod-main`、`prod-forth`、`prod-dogyun`；`prod-third` 已归档；
    - 各节点运行时 `model_pricing.json/.sha256/.commit`、目标模型四类价格一致；
    - 激活后的真实 usage 记录按新价格计费。
@@ -48,7 +48,7 @@
 
 目标机制是将 pin 设为受控可配置项：后台或自动化入口只接受 `sublb-config` 的 40 位小写 commit SHA，后端据此固定拼接 JSON 与 SHA256 raw 地址、校验 hash 后应用新价格。价格源发布流程应自动把新 commit SHA 写入该 pin，并立即 readback 目标模型价格。
 
-禁止把 pin 改为 `master`、branch、tag、任意 URL，或绕过 JSON/SHA256 校验。
+禁止把 pin 改为 `main`、`master`、branch、tag、任意 URL，或绕过 JSON/SHA256 校验。
 
 ## 生产运行缓存与集群激活
 

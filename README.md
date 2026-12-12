@@ -85,7 +85,7 @@ CARGO_TARGET_DIR=/tmp/sublb-config-pricing-card-target \
 ```bash
 git add pricing/model_prices_and_context_window.json pricing/model_prices_and_context_window.sha256
 git commit -m "pricing: update <model-or-purpose>"
-git push origin master
+git push origin main
 ```
 
 ### 4. 用固定 commit 验证 raw 文件
@@ -184,7 +184,7 @@ https://raw.githubusercontent.com/mason0510/sublb-config/<commit>/pricing/model_
 
 把 pricing 仓改完并 pin 到固定 commit 后，业务仓至少再确认这 3 件事：
 
-1. `origin/master`、raw JSON 和 raw SHA256 固定在同一个 commit；
+1. `origin/main`、raw JSON 和 raw SHA256 固定在同一个 commit；
 2. active pin 等于该 commit；
 3. 三节点 `model_pricing.commit`、文件 SHA256 和目标模型四类价格完全一致；
 4. 三节点服务进程内价格通过各自 loopback PUT 响应证明已加载；
