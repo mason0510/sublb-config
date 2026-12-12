@@ -48,7 +48,7 @@
 
 目标机制是将 pin 设为受控可配置项：后台或自动化入口只接受 `sublb-config` 的 40 位小写 commit SHA，后端据此固定拼接 JSON 与 SHA256 raw 地址、校验 hash 后应用新价格。价格源发布流程应自动把新 commit SHA 写入该 pin，并立即 readback 目标模型价格。
 
-禁止把 pin 改为 `main`、`master`、branch、tag、任意 URL，或绕过 JSON/SHA256 校验。
+禁止把 pin 改为 `main`、branch、tag、任意 URL，或绕过 JSON/SHA256 校验。
 
 ## 生产运行缓存与集群激活
 
