@@ -101,6 +101,7 @@ required_gpt56 = {
     'gpt-6-astra': (1e-05, 5e-05, 1.25e-05, 1e-06),
     'gpt-6.1-sol': (2e-06, 1e-05, 2.5e-06, 1e-07),
     'gpt-6.2-astra': (8e-06, 4e-05, 1e-05, 4e-07),
+    'gpt-6.3-astra': (8e-06, 4e-05, 1e-05, 4e-07),
 }
 gpt56_keys = [
     'input_cost_per_token',
@@ -153,6 +154,26 @@ for key, expected in astra62_extra.items():
         )
 print('[pricing raw verify] model_ok=gpt-6.2-astra ' + ' '.join(
     f'{key}={astra62.get(key)}' for key in astra62_extra
+))
+
+astra63 = data.get('gpt-6.3-astra') or {}
+astra63_extra = {
+    'long_context_input_token_threshold': 272000,
+    'long_context_input_cost_multiplier': 2.0,
+    'long_context_output_cost_multiplier': 1.5,
+    'cache_creation_input_token_cost_above_1hr': 2e-05,
+    'max_input_tokens': 922000,
+    'max_output_tokens': 128000,
+}
+for key, expected in astra63_extra.items():
+    actual = astra63.get(key)
+    if actual != expected:
+        raise SystemExit(
+            f'[pricing raw verify][错误] price_mismatch model=gpt-6.3-astra key={key} '
+            f'actual={actual} expected={expected}'
+        )
+print('[pricing raw verify] model_ok=gpt-6.3-astra ' + ' '.join(
+    f'{key}={astra63.get(key)}' for key in astra63_extra
 ))
 
 haiku55 = data.get('claude-haiku-5-5') or {}

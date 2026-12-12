@@ -7790,6 +7790,39 @@
       "sort_order": 7
     }
   },
+  "gpt-6.3-astra": {
+    "litellm_provider": "openai",
+    "mode": "chat",
+    "max_input_tokens": 922000,
+    "max_output_tokens": 128000,
+    "supports_function_calling": true,
+    "supports_parallel_function_calling": true,
+    "supports_prompt_caching": true,
+    "supports_response_schema": true,
+    "supports_system_messages": true,
+    "supports_tool_choice": true,
+    "long_context_input_token_threshold": 272000,
+    "long_context_input_cost_multiplier": 2.0,
+    "long_context_output_cost_multiplier": 1.5,
+    "input_cost_per_token": 8e-06,
+    "output_cost_per_token": 4e-05,
+    "cache_creation_input_token_cost": 1e-05,
+    "cache_creation_input_token_cost_above_1hr": 2e-05,
+    "cache_read_input_token_cost": 4e-07,
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "public_catalog": {
+      "visible": true,
+      "category": "standard",
+      "description": "GPT-6.3 Astra。标准价输入 $8/M、缓存读取 $0.40/M、30 分钟缓存写入 $10/M、12 小时缓存写入 $20/M、输出 $40/M。输入超过 272K 时整次请求输入和缓存按 2 倍、输出按 1.5 倍。Batch 为标准价一半，Fast 为同一上下文长度标准价的两倍。音频按同样 token 单价，官方每秒 20 个输入 token。",
+      "tags": [
+        "旗舰",
+        "深度推理",
+        "编程",
+        "缓存"
+      ],
+      "sort_order": 3
+    }
+  },
   "gpt-6.2-astra": {
     "litellm_provider": "openai",
     "mode": "chat",
