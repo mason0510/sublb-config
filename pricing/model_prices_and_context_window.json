@@ -7019,6 +7019,14 @@
     "source": "https://platform.minimax.cn/docs/pricing/overview 2026-12-10 人民币价按 1:1 记为平台美元。MiniMax-M3 标准档永久五折后：输入不超过 512000 token 时输入 2.10、输出 8.40、缓存读取 0.42 元/百万；超过后这三项各乘 2。优先档不用。无缓存写入价。门槛写成 512001，因为计费在 token 数达到门槛时加价，512000 仍走基础价。",
     "supports_prompt_caching": true
   },
+  "qwen4-max": {
+    "input_cost_per_token": 1e-5,
+    "output_cost_per_token": 3e-5,
+    "litellm_provider": "dashscope",
+    "mode": "chat",
+    "source": "https://help.aliyun.com/zh/model-studio/model-pricing 2026-12-14 华北2（北京）千问Max。qwen4-max 非思考和思考模式，0<Token≤1M：输入 10 元/百万、输出 30 元/百万。人民币按 1:1 记为平台美元。不分长上下文档。Batch 调用半价，不另写字段。https://help.aliyun.com/zh/model-studio/context-cache 写明 qwen4-max 的显式缓存创建和命中不适用通用 125%/10%，隐式 cached_token 也不是输入价的 20%，具体价格只在百炼控制台。帮助文档没有数字，不写 cache_creation 与 cache_read。",
+    "supports_prompt_caching": true
+  },
   "qwen3-max": {
     "cache_creation_input_token_cost": 3.125e-6,
     "cache_read_input_token_cost": 5e-7,
