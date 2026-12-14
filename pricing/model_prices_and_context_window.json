@@ -7019,6 +7019,32 @@
     "source": "https://platform.minimax.cn/docs/pricing/overview 2026-12-10 人民币价按 1:1 记为平台美元。MiniMax-M3 标准档永久五折后：输入不超过 512000 token 时输入 2.10、输出 8.40、缓存读取 0.42 元/百万；超过后这三项各乘 2。优先档不用。无缓存写入价。门槛写成 512001，因为计费在 token 数达到门槛时加价，512000 仍走基础价。",
     "supports_prompt_caching": true
   },
+  "qwen3-max": {
+    "cache_creation_input_token_cost": 3.125e-6,
+    "cache_read_input_token_cost": 5e-7,
+    "input_cost_per_token": 2.5e-6,
+    "output_cost_per_token": 1e-5,
+    "long_context_cache_read_cost_multiplier": 1.6,
+    "long_context_input_cost_multiplier": 1.6,
+    "long_context_input_token_threshold": 32001,
+    "long_context_output_cost_multiplier": 1.6,
+    "litellm_provider": "dashscope",
+    "max_input_tokens": 258048,
+    "max_output_tokens": 65536,
+    "mode": "chat",
+    "session_long_context_price_mode": "multiplier",
+    "source": "https://web.archive.org/web/20261008094441/https://help.aliyun.com/zh/model-studio/model-qwen3-max 2026-12-14 回读 2026-10-08 快照。华北2（北京）原价，人民币按 1:1 记为平台美元。输入不超过 32000 token：输入 2.5、输出 10、缓存命中 0.5、显式缓存创建 3.125 元/百万。超过 32000 且不超过 128000：这三项可乘字段按 1.6（输入 4、输出 16、缓存命中 0.8）。显式缓存创建没有长上下文乘数字段，长请求仍按 3.125。超过 128000 的官方价是基础价 2.8 倍（输入 7、输出 28、缓存命中 1.4、显式缓存创建 8.75），价卡只有一档长上下文，这一档没有单独字段。显式缓存命中是另一档读取价（0.25 / 0.4 / 0.7），不写入 cache_read。32k 按 32000 token，门槛写成 32001。2026-12-14 在线价格页已不再列出 qwen3-max。",
+    "supports_prompt_caching": true
+  },
+  "glm-4-flash": {
+    "cache_read_input_token_cost": 0,
+    "input_cost_per_token": 0,
+    "output_cost_per_token": 0,
+    "litellm_provider": "openai",
+    "mode": "chat",
+    "source": "https://docs.bigmodel.cn/cn/guide/start/pricing 2026-12-14。GLM-4-Flash-250414 上下文 128K，输入免费、输出免费，缓存命中不支持。免费记 0，缓存命中不另收费也记 0。缓存存储是按小时的限时免费，不是按 token 的写入价，不写 cache_creation。",
+    "supports_prompt_caching": false
+  },
   "glm-5.2": {
     "cache_creation_input_token_cost": 2e-06,
     "cache_read_input_token_cost": 0,
