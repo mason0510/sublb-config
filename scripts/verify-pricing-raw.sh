@@ -72,6 +72,7 @@ required = {
     'claude-opus-4-8': (5e-06, 5e-07, 6.25e-06, 1e-05, 2.5e-05),
     'claude-opus-5': (5e-06, 5e-07, 6.25e-06, 1e-05, 2.5e-05),
     'claude-opus-5-5': (4e-06, 2e-07, 5e-06, 8e-06, 2e-05),
+    'claude-opus-5-6': (4e-06, 2e-07, 5e-06, 8e-06, 2e-05),
     'claude-sonnet-5': (2e-06, 2e-07, 2.5e-06, 4e-06, 1e-05),
     'claude-sonnet-5-5': (2e-06, 2e-07, 2.5e-06, 4e-06, 1e-05),
     'claude-fable-5': (1e-05, 1e-06, 1.25e-05, 2e-05, 5e-05),
@@ -93,6 +94,36 @@ for model, expected in required.items():
     if actual != expected:
         raise SystemExit(f'[pricing raw verify][错误] price_mismatch model={model} actual={actual} expected={expected}')
     print('[pricing raw verify] model_ok=' + model + ' ' + ' '.join(f'{k}={item.get(k)}' for k in keys))
+
+opus56 = data.get('claude-opus-5-6') or {}
+opus56_extra = {
+    'max_input_tokens': 1000000,
+    'max_output_tokens': 128000,
+    'max_tokens': 128000,
+}
+for key, expected in opus56_extra.items():
+    actual = opus56.get(key)
+    if actual != expected:
+        raise SystemExit(
+            f'[pricing raw verify][错误] price_mismatch model=claude-opus-5-6 key={key} '
+            f'actual={actual} expected={expected}'
+        )
+opus56_absent = (
+    'input_cost_per_token_above_200k_tokens',
+    'output_cost_per_token_above_200k_tokens',
+    'cache_read_input_token_cost_above_200k_tokens',
+    'cache_creation_input_token_cost_above_200k_tokens',
+    'long_context_input_token_threshold',
+)
+for key in opus56_absent:
+    if key in opus56:
+        raise SystemExit(
+            f'[pricing raw verify][错误] price_mismatch model=claude-opus-5-6 '
+            f'key={key} actual=present expected=absent'
+        )
+print('[pricing raw verify] model_ok=claude-opus-5-6 ' + ' '.join(
+    f'{key}={opus56.get(key)}' for key in opus56_extra
+) + ' long_context_surcharge=absent')
 
 required_gpt56 = {
     'gpt-5.6-sol': (5e-06, 3e-05, 6.25e-06, 5e-07),
